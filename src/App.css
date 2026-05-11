@@ -1,0 +1,50 @@
+html {
+  scroll-behavior: smooth;
+  background: #02070f;
+}
+
+body {
+  background: #02070f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: #00c9ff;
+  color: #02070f;
+}
+
+.nav-link {
+  position: relative;
+  transition: color 240ms ease;
+}
+
+.nav-link::after {
+  position: absolute;
+  left: 0;
+  bottom: -0.45rem;
+  width: 100%;
+  height: 2px;
+  content: '';
+  transform: scaleX(0);
+  transform-origin: right;
+  background: linear-gradient(90deg, #00c9ff, #92fe9d);
+  transition: transform 260ms ease;
+}
+
+.nav-link:hover {
+  color: white;
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
